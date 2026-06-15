@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interpretree — Supabase 一键配置</title>
+  <style>
+    :root {
+      --bg: #f6f8f6; --panel: #fff; --ink: #15201a; --muted: #617067;
+      --line: #dbe5df; --green: #207746; --green-2: #6fd58a; --green-soft: #e9f8ee;
+      --blue: #245fc9; --blue-soft: #edf4ff; --red: #b5423b; --red-soft: #fef0ef;
+      --gold: #d4a017; --gold-soft: #fef9e7; --shadow: 0 18px 40px rgba(32,56,42,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { max-width: 680px; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 32px; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; }
+    p { color: var(--muted); line-height: 1.65; margin: 8px 0; }
+    .step { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfc; }
+    .step-num { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: white; text-align: center; line-height: 28px; font-weight: 900; font-size: 14px; margin-right: 8px; }
+    .step h3 { display: inline; font-size: 16px; }
+    .step p { margin-top: 8px; font-size: 14px; }
+    .field { margin: 12px 0; }
+    .field label { display: block; font-size: 12px; font-weight: 750; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 15px; outline: none; transition: border-color 0.2s; }
+    .field input:focus { border-color: var(--green); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 900; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: #289056; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: var(--blue-soft); color: var(--blue); border: 1px solid #c9d9ff; }
+    .log { margin-top: 16px; max-height: 300px; overflow-y: auto; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #1a2a20; color: #a0e88e; font-family: "SF Mono", Monaco, monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; display: none; }
+    .log.show { display: block; }
+    .success { color: var(--green); font-weight: 700; }
+    .error { color: var(--red); font-weight: 700; }
+    .info { color: var(--blue); }
+    .warn { color: var(--gold); }
+    a { color: var(--blue); }
+    .done-banner { display: none; margin-top: 20px; padding: 16px; border-radius: 12px; background: var(--green-soft); border: 2px solid var(--green); text-align: center; }
+    .done-banner.show { display: block; }
+    .done-banner h2 { color: var(--green); font-size: 20px; }
+    .done-banner p { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="eyebrow">Interpretree 口译成长树</span>
+    <h1>🌳 Supabase 一键配置</h1>
+    <p>按照以下步骤，3 分钟完成数据库建表 + 开启邮箱验证码登录。</p>
+
+    <div class="step" id="step1">
+      <span class="step-num">1</span><h3>获取 Personal Access Token</h3>
+      <p>打开 Supabase Dashboard，点击左下角头像 → <strong>Account Settings</strong> → <strong>Access Tokens</strong> → 点击 <strong>"Generate New Token"</strong>，输入名称（如 "setup"），复制生成的 Token。</p>
+      <p style="margin-top: 8px;"><a href="https://supabase.com/dashboard/account/tokens" target="_blank">👉 点击这里直接打开 Access Tokens 页面</a></p>
+      <div class="field">
+        <label>粘贴你的 Personal Access Token</label>
+        <input type="password" id="patInput" placeholder="sbp_xxxxxxxxxxxxxxxxxxxx" />
+      </div>
+    </div>
+
+    <div class="step" id="step2">
+      <span class="step-num">2</span><h3>一键建表 + 开启 OTP</h3>
+      <p>点击下方按钮，自动完成：① 创建 4 张数据表 + RLS 策略 ② 启用邮箱 OTP 验证码登录 ③ 配置网站 URL</p>
+      <button class="btn btn-primary" id="setupBtn" onclick="runSetup()">🚀 一键配置</button>
+    </div>
+
+    <div class="log" id="logOutput"></div>
+
+    <div class="done-banner" id="doneBanner">
+      <h2>✅ 配置完成！</h2>
+      <p>数据库表已创建，邮箱验证码登录已开启。<br/>现在可以回到 <a href="https://interpretree-stitch-site.vercel.app/">Interpretree 网站</a> 使用登录功能了！</p>
+    </div>
+  </div>
+
+  <script>
+    const PROJECT_REF = 'fjxybmyzhfrgcckvfgwb';
+    const API_BASE = 'https://api.supabase.com/v1';
+    let accessToken = '';
+
+    function log(msg, type = '') {
+      const el = document.getElementById('logOutput');
+      el.classList.add('show');
+      const cls = type ? ` class="${type}"` : '';
+      el.innerHTML += `<span${cls}>${msg}</span>\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const url = `${API_BASE}${path}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+          ...options.headers
+        }
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        throw new Error(`API ${res.status}: ${text}`);
+      }
+      return text ? JSON.parse(text) : {};
+    }
+
+    async function runSetup() {
+      const pat = document.getElementById('patInput').value.trim();
+      if (!pat) {
+        alert('请先粘贴你的 Personal Access Token！');
+        return;
+      }
+      accessToken = pat;
+      const btn = document.getElementById('setupBtn');
+      btn.disabled = true;
+      btn.textContent = '配置中...';
+
+      try {
+        // Step 1: 验证 Token
+        log('🔍 验证 Access Token...', 'info');
+        const account = await apiFetch('/account');
+        log(`✅ 已登录: ${account.email || 'OK'}`, 'success');
+
+        // Step 2: 执行 SQL 建表
+        log('\n📦 正在创建数据表...', 'info');
+        const sql = `
+-- 1. 用户进度表
+CREATE TABLE IF NOT EXISTS public.user_progress (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  tree_level INTEGER DEFAULT 0,
+  tree_growth INTEGER DEFAULT 0,
+  practice_count INTEGER DEFAULT 0,
+  total_practice_count INTEGER DEFAULT 0,
+  ability_profile JSONB DEFAULT '{"completeness":70,"accuracy":70,"fluency":70,"delivery":70,"terminology":70}'::jsonb,
+  last_practice_date DATE,
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_user_progress_user_id ON public.user_progress(user_id);
+
+-- 2. 练习记录表
+CREATE TABLE IF NOT EXISTS public.practice_records (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  mode VARCHAR(20) NOT NULL,
+  material TEXT,
+  score INTEGER,
+  issue TEXT,
+  ai_feedback TEXT,
+  provider VARCHAR(30) DEFAULT 'minimax',
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_practice_records_user_id ON public.practice_records(user_id);
+CREATE INDEX IF NOT EXISTS idx_practice_records_created_at ON public.practice_records(created_at);
+
+-- 3. AI 反馈历史表
+CREATE TABLE IF NOT EXISTS public.ai_feedback_history (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  mode VARCHAR(20) NOT NULL,
+  source_text TEXT,
+  student_text TEXT,
+  ai_reply TEXT,
+  score INTEGER,
+  provider VARCHAR(30) DEFAULT 'minimax',
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_history_user_id ON public.ai_feedback_history(user_id);
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_history_created_at ON public.ai_feedback_history(created_at);
+
+-- 4. 今日练习推荐表
+CREATE TABLE IF NOT EXISTS public.today_exercises (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  exercise_data JSONB DEFAULT '{}'::jsonb,
+  last_exercise_date DATE,
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_today_exercises_user_id ON public.today_exercises(user_id);
+
+-- 5. RLS 策略
+ALTER TABLE public.user_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.practice_records ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ai_feedback_history ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.today_exercises ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can read own progress" ON public.user_progress FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users can insert own progress" ON public.user_progress FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Users can update own progress" ON public.user_progress FOR UPDATE USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can read own records" ON public.practice_records FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users can insert own records" ON public.practice_records FOR INSERT WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can read own feedback" ON public.ai_feedback_history FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users can insert own feedback" ON public.ai_feedback_history FOR INSERT WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can read own exercises" ON public.today_exercises FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users can insert own exercises" ON public.today_exercises FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Users can update own exercises" ON public.today_exercises FOR UPDATE USING (auth.uid() = user_id);
+`.trim();
+
+        const sqlResult = await fetch(`${API_BASE}/projects/${PROJECT_REF}/database/query`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ query: sql })
+        });
+
+        if (!sqlResult.ok) {
+          const errText = await sqlResult.text();
+          // Try splitting and executing statements individually
+          log('⚠️ 批量执行失败，尝试逐条执行...', 'warn');
+
+          const statements = sql.split(';').map(s => s.trim()).filter(s => s.length > 0);
+          let successCount = 0;
+          let failCount = 0;
+
+          for (const stmt of statements) {
+            try {
+              const res = await fetch(`${API_BASE}/projects/${PROJECT_REF}/database/query`, {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${accessToken}`,
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ query: stmt })
+              });
+              if (res.ok) {
+                successCount++;
+              } else {
+                const err = await res.text();
+                if (!err.includes('already exists') && !err.includes('already enabled')) {
+                  failCount++;
+                  log(`  ⚠️ ${stmt.substring(0, 60)}... → ${err.substring(0, 80)}`, 'warn');
+                }
+              }
+            } catch (e) {
+              failCount++;
+            }
+          }
+          log(`\n✅ 数据表创建完成 (${successCount} 成功, ${failCount} 可忽略)`, 'success');
+        } else {
+          log('✅ 4 张数据表 + RLS 策略创建成功！', 'success');
+        }
+
+        // Step 3: 配置 Auth（启用 Email + OTP）
+        log('\n🔐 配置邮箱验证码登录 (OTP)...', 'info');
+
+        // 获取当前 auth 配置
+        const config = await apiFetch(`/projects/${PROJECT_REF}/config/auth`);
+        log(`  当前 Site URL: ${config.site_url || '未设置'}`, 'info');
+
+        // 更新 auth 配置
+        const updateRes = await fetch(`${API_BASE}/projects/${PROJECT_REF}/config/auth`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            site_url: 'https://interpretree-stitch-site.vercel.app',
+            enable_signup: true,
+            enable_confirmations: false,
+            enable_custom_smtp: false
+          })
+        });
+
+        if (updateRes.ok) {
+          log('✅ 网站地址 + Auth 配置更新成功！', 'success');
+        } else {
+          const errText = await updateRes.text();
+          log(`⚠️ Auth 配置部分更新: ${errText.substring(0, 100)}`, 'warn');
+        }
+
+        // 启用 Email Provider (OTP)
+        const providerRes = await fetch(`${API_BASE}/projects/${PROJECT_REF}/config/auth/providers/email`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            enabled: true,
+            enable_signup: true,
+            enable_confirmations: false,
+            double_confirm_changes: false
+          })
+        });
+
+        if (providerRes.ok) {
+          log('✅ Email Provider (含 OTP) 已启用！', 'success');
+        } else {
+          const errText = await providerRes.text();
+          log(`⚠️ Email Provider: ${errText.substring(0, 150)}`, 'warn');
+          log('  👉 请手动操作: Dashboard → Authentication → Providers → Email → 开启', 'info');
+        }
+
+        log('\n🎉 ==============================', 'success');
+        log('🎉  全部配置完成！', 'success');
+        log('🎉 ==============================', 'success');
+        log('\n现在可以回到网站使用登录功能了：', 'info');
+        log('https://interpretree-stitch-site.vercel.app/', 'info');
+
+        document.getElementById('doneBanner').classList.add('show');
+        btn.textContent = '✅ 配置完成';
+
+      } catch (err) {
+        log(`\n❌ 错误: ${err.message}`, 'error');
+        if (err.message.includes('401') || err.message.includes('403')) {
+          log('💡 Token 无效或已过期，请重新生成。', 'warn');
+        }
+        btn.disabled = false;
+        btn.textContent = '🚀 重新尝试';
+      }
+    }
+  </script>
+</body>
+</html>

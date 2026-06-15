@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 对话 - Interpreting Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#4de082",
+                    "surface-dim": "#d9dadb",
+                    "surface-tint": "#006d36",
+                    "on-error-container": "#93000a",
+                    "secondary": "#0058be",
+                    "surface-container": "#edeeef",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface-variant": "#3d4a3e",
+                    "tertiary-container": "#ffb657",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#6dfe9c",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "outline": "#6d7b6d",
+                    "secondary-fixed": "#d8e2ff",
+                    "tertiary": "#855300",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed": "#00210c",
+                    "inverse-primary": "#4de082",
+                    "inverse-on-surface": "#f0f1f2",
+                    "outline-variant": "#bccabb",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#005227",
+                    "on-primary-container": "#005e2d",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "secondary-container": "#2170e4",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "primary-container": "#4ade80",
+                    "primary": "#006d36",
+                    "on-secondary-fixed": "#001a42",
+                    "on-background": "#191c1d",
+                    "on-surface": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#734700",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max-width": "1280px",
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(0, 109, 54, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 109, 54, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(0, 109, 54, 0); }
+        }
+        .ai-processing {
+            animation: pulse-ai 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes pulse-ai {
+            0% { border-color: rgba(0, 88, 190, 0.3); background-color: rgba(216, 226, 255, 0.2); }
+            100% { border-color: rgba(0, 88, 190, 0.8); background-color: rgba(216, 226, 255, 0.5); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md font-sans antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container flex flex-col h-full py-4 space-y-2 z-20">
+<div class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">IP</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">Interpreting Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Growth Journey</p>
+</div>
+</div>
+<div class="px-4 py-2">
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary font-body-sm text-body-sm py-2 px-4 rounded-full transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">play_arrow</span>
+                Start Practice
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high rounded-lg mx-2 transition-colors duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md text-body-md">首页</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high rounded-lg mx-2 transition-colors duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">exercise</span>
+<span class="font-body-md text-body-md">训练工作台</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high rounded-lg mx-2 transition-colors duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">逐词反馈</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 transition-colors duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-body-md text-body-md">AI 对话</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high rounded-lg mx-2 transition-colors duration-200 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-body-md text-body-md">能力画像</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-4 mt-auto">
+<div class="flex items-center gap-3 px-2">
+<img alt="Interpreting Student Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A close-up, softly lit portrait of a young professional student in a modern, light-filled academic setting. The image uses a clean, light-mode aesthetic with soft natural light highlighting subtle features, reflecting a sense of steady progress and organic personal development." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4y-enFkHc1c2pjvsAeQ3Pef52AIF1Y5AFF0FVjySJJyuWJkdBNjlsZKCYfrN6hcp_RI3zdfPfJkH4eUSQrieKTSiNCmhYtCpYBU3AMC7MGB9WyKZfB1yPfFx2zOVzI2bvq7Qbo0UGOgvDBuRFYr22JOnpEqvqe2mWD-VmPKtj3ksDeNQCOKlha1OjVclFMaC2JtpFKc_t9HdizimUrZBv9y7pRTA1uLH37-j1FV3rgbZ2syTdQzLPv5izacEPyyrQWRN2sgyvWEI"/>
+<div>
+<p class="font-label-sm text-label-sm font-semibold text-on-surface">Student Profile</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Level 4 Interpreter</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopAppBar & Main Content Area -->
+<div class="flex-1 ml-64 flex flex-col h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-background shadow-sm dark:shadow-none flex justify-between items-center px-gutter z-10">
+<div class="flex items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-background font-bold tracking-tight">AI 对话</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all active:opacity-80 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all active:opacity-80 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<button class="bg-surface-variant hover:bg-surface-container-high text-primary font-body-sm text-body-sm px-4 py-2 rounded-full transition-colors font-medium">
+                    开始练习
+                </button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 p-gutter flex gap-6 overflow-hidden bg-background">
+<!-- Center Chat Interface -->
+<div class="flex-1 flex flex-col bg-surface rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-surface-variant overflow-hidden relative">
+<!-- Dialogue History -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8 flex flex-col">
+<!-- AI Message (Left) -->
+<div class="flex w-full max-w-2xl gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 border border-secondary/20">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">AI Client (English)</span>
+<span class="font-label-sm text-label-sm text-outline">00:12</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl rounded-tl-sm border-l-4 border-secondary text-on-surface font-body-md text-body-md shadow-sm relative group">
+<p>"We are looking to expand our operations into the Asian market by Q3. However, we have concerns regarding the local supply chain stability and the recent regulatory changes."</p>
+<button class="absolute top-2 right-2 p-1 bg-surface rounded-full shadow-sm text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+<div class="flex gap-2 mt-1">
+<button class="flex items-center gap-1 text-label-sm text-secondary hover:text-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[14px]">replay</span> Replay Audio
+                                </button>
+</div>
+</div>
+</div>
+<!-- Student Message (Right) -->
+<div class="flex w-full max-w-2xl gap-4 self-end justify-end">
+<div class="flex flex-col gap-2 items-end">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline">00:18</span>
+<span class="font-label-md text-label-md text-on-surface-variant">You (Mandarin)</span>
+</div>
+<div class="bg-primary-container/20 p-4 rounded-2xl rounded-tr-sm border border-primary/20 text-on-surface font-body-md text-body-md shadow-sm">
+<p>我们计划在第三季度将业务扩展到亚洲市场。但是，我们对当地<span class="bg-error-container/50 border-b border-error px-1 rounded">供应链的稳定性</span>以及最近的监管政策变化感到担忧。</p>
+</div>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span> Fluency dip detected
+                                </span>
+</div>
+</div>
+<img alt="Student" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-outline-variant" data-alt="A close-up, softly lit portrait of a young professional student in a modern, light-filled academic setting. The image uses a clean, light-mode aesthetic with soft natural light highlighting subtle features, reflecting a sense of steady progress and organic personal development." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-nVV67XdSSUPBKu9fpGC61Jflnww5t5cefeSEXul6ym81PMtuQYlm02Qm6riG2zvvvy011EaOI1LuJFCBs9gp8oqn0Tqvqz3fJa0aABZmS9w_JxzmcOl0GWhmt9CIkSIbuHqKh25oqOnOexkr4a1U-eteQFsfI_KMB3hLBVGaaj7tq6sGBkozr8agbaGCYUZYgtw-Jcb1KPs46l8EehELCCNrA3hAJu5eP1yEF34hl956pI-I56J57QG8CRNtXScKdpt6HQNTEKg"/>
+</div>
+<!-- AI Message (Left) - Processing State -->
+<div class="flex w-full max-w-2xl gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 border border-secondary/20 relative">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="absolute -bottom-1 -right-1 w-3 h-3 bg-secondary rounded-full border-2 border-surface animate-pulse"></span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">AI Client</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] animate-spin">sync</span> Speaking...
+                                </span>
+</div>
+<div class="p-4 rounded-2xl rounded-tl-sm border-l-4 border-secondary text-on-surface font-body-md text-body-md shadow-sm ai-processing">
+<div class="flex gap-1 items-center h-6">
+<div class="w-2 h-2 rounded-full bg-secondary/60 animate-bounce" style="animation-delay: 0ms;"></div>
+<div class="w-2 h-2 rounded-full bg-secondary/60 animate-bounce" style="animation-delay: 150ms;"></div>
+<div class="w-2 h-2 rounded-full bg-secondary/60 animate-bounce" style="animation-delay: 300ms;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Control Area -->
+<div class="p-6 border-t border-surface-variant bg-surface-bright flex flex-col items-center justify-center relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant">
+<div class="h-full bg-gradient-to-r from-primary-fixed to-primary w-1/3 rounded-r-full"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">mic</span> Hold to interpret
+                    </p>
+<button class="w-20 h-20 bg-primary hover:bg-surface-tint rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all pulse-ring group">
+<span class="material-symbols-outlined text-on-primary text-4xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<div class="mt-4 flex gap-4 w-full max-w-md justify-between px-4">
+<button class="font-label-md text-label-md text-outline hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">notes</span> Show Source
+                        </button>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">stop_circle</span> End Session
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Side Panel: Real-time Metrics -->
+<div class="w-80 flex flex-col gap-4">
+<div class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-surface-variant p-5 flex flex-col gap-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">monitoring</span> Real-time Metrics
+                    </h3>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Coverage -->
+<div class="flex flex-col gap-2 p-3 bg-surface-container-low rounded-lg border border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Coverage</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">92</span>
+<span class="font-label-md text-label-md text-primary mb-1">%</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<!-- Accuracy -->
+<div class="flex flex-col gap-2 p-3 bg-surface-container-low rounded-lg border border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accuracy</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">88</span>
+<span class="font-label-md text-label-md text-primary mb-1">%</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+<!-- Gauges -->
+<div class="flex flex-col gap-4 mt-2">
+<!-- Naturalness -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychology</span> Naturalness
+                                </span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Good</span>
+</div>
+<div class="flex h-2 gap-1">
+<div class="flex-1 bg-primary/20 rounded-l-full"></div>
+<div class="flex-1 bg-primary/40"></div>
+<div class="flex-1 bg-primary rounded-r-full"></div>
+<div class="flex-1 bg-surface-variant rounded-r-full"></div>
+</div>
+</div>
+<!-- Fluency -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">water_drop</span> Fluency
+                                </span>
+<span class="font-label-sm text-label-sm text-tertiary-container font-semibold">Fair</span>
+</div>
+<div class="flex h-2 gap-1">
+<div class="flex-1 bg-tertiary-container/40 rounded-l-full"></div>
+<div class="flex-1 bg-tertiary-container"></div>
+<div class="flex-1 bg-surface-variant"></div>
+<div class="flex-1 bg-surface-variant rounded-r-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Feedback Chips Container -->
+<div class="flex-1 bg-surface rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-surface-variant p-5 overflow-hidden flex flex-col">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Live Analysis</h3>
+<div class="flex-1 overflow-y-auto space-y-3">
+<div class="p-3 bg-secondary-fixed/30 border border-secondary/20 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">lightbulb</span>
+<div>
+<p class="font-label-sm text-label-sm font-semibold text-on-secondary-fixed-variant">Vocabulary Suggestion</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Consider using "supply chain resilience" instead of "stability" for better industry context.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Training Workspace - Interpreting Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#4de082",
+                        "surface-dim": "#d9dadb",
+                        "surface-tint": "#006d36",
+                        "on-error-container": "#93000a",
+                        "secondary": "#0058be",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#3d4a3e",
+                        "tertiary-container": "#ffb657",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#6dfe9c",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "outline": "#6d7b6d",
+                        "secondary-fixed": "#d8e2ff",
+                        "tertiary": "#855300",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed": "#00210c",
+                        "inverse-primary": "#4de082",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#bccabb",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#005227",
+                        "on-primary-container": "#005e2d",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-container": "#2170e4",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "primary-container": "#4ade80",
+                        "primary": "#006d36",
+                        "on-secondary-fixed": "#001a42",
+                        "on-background": "#191c1d",
+                        "on-surface": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#734700",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max-width": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .ai-accent {
+            border-left: 4px solid var(--tw-colors-secondary);
+            background-color: var(--tw-colors-secondary-fixed);
+        }
+        .waveform-bar {
+            width: 4px;
+            background-color: var(--tw-colors-primary-container);
+            border-radius: 2px;
+            margin: 0 1px;
+            display: inline-block;
+            animation: pulse 1s infinite alternate ease-in-out;
+        }
+        .waveform-bar.secondary {
+            background-color: var(--tw-colors-secondary-container);
+        }
+        @keyframes pulse {
+            0% { height: 10%; }
+            100% { height: 100%; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--tw-colors-surface-variant);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low h-screen w-64 fixed left-0 top-0 shadow-none z-20 flex flex-col h-full py-4 space-y-2 border-r border-surface-variant hidden md:flex">
+<div class="px-6 mb-8 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Interpreting Pro</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Growth Journey</p>
+</div>
+</div>
+<div class="flex-1 px-2 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-sm text-body-sm">首页</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">exercise</span>
+<span class="font-body-sm text-body-sm">训练工作台</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-sm text-body-sm">逐词反馈</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-body-sm text-body-sm">AI 对话</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-body-sm text-body-sm">能力画像</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">play_arrow</span>
+<span>Start Practice</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-0 md:ml-64 h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 shadow-sm z-10 flex justify-between items-center px-gutter">
+<div class="flex items-center space-x-4">
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+<span>工作台</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">中英交传练习 #042</span>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<!-- Mode Selector -->
+<div class="hidden sm:flex bg-surface-container-low rounded-full p-1 border border-surface-variant">
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-variant transition-colors">中中</button>
+<button class="px-4 py-1.5 rounded-full bg-white shadow-sm text-primary font-label-sm text-label-sm font-semibold">中英</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-variant transition-colors">英英</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-variant transition-colors">中译英</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-variant transition-colors">英译中</button>
+</div>
+<div class="flex items-center space-x-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-sm text-label-sm hover:bg-surface-tint transition-colors hidden sm:block">
+                        开始练习
+                    </button>
+<div class="w-8 h-8 rounded-full bg-tertiary-container border border-surface-variant overflow-hidden">
+<img alt="Interpreting Student" class="w-full h-full object-cover" data-alt="A close-up portrait of a young professional student with a bright, focused expression, set against a clean, light-colored background. Soft, natural lighting highlights the subject's face, conveying a sense of dedication and growth. The image aligns with a modern, corporate yet organic aesthetic, suitable for an educational technology platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeAEgp9o0qsH0rbtH2Os7a1lYJM_balMB9T_N6B9Ed58meyIB8_HthWWuQFohjm2C5rNXhzbcUpHQm2-_I9DeCD3hEGI5cyP6LttweNUA2P0_0F8g_-qxqNxZSrawcNpyZdCl0UiAQvhh_P4cLLf_o8ggpNyJnXF2usFuvB91AWmpaZm6z-2YS6uQKwTIX63y1AHLjGkRWnAltEDWzYP2GT_CqRhX4c_go4QX0mvoOcLRI1uDJ1Ok2pWLF8Qz0AQU1xeRl7PLjLAc"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 mt-16 p-4 md:p-gutter overflow-hidden flex flex-col lg:flex-row gap-6 bg-surface-bright">
+<!-- Left Panel (2/3) - Study Canvas -->
+<div class="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-2 lg:w-2/3">
+<!-- Source Module -->
+<div class="glass-card rounded-xl p-6 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-surface-variant"></div>
+<div class="flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">record_voice_over</span>
+                            Source Material
+                        </h2>
+<span class="bg-surface-container px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant border border-surface-variant">02:45 / 05:30</span>
+</div>
+<!-- Clean Audio Player -->
+<div class="bg-surface-container-low rounded-lg p-4 border border-surface-variant flex flex-col gap-3">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 h-12 flex items-end gap-[2px] overflow-hidden opacity-80 py-1" id="source-waveform">
+<!-- Waveform generated by JS -->
+</div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-sm">replay_10</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-sm">forward_10</span></button>
+</div>
+<input class="w-2/3 h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-sm">volume_up</span></button>
+</div>
+</div>
+<!-- Context Notes -->
+<div class="mt-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                            "The transition to renewable energy is no longer a distant goal, but an immediate economic necessity. We must accelerate our investments in solar and wind infrastructure to meet the targets set for 2030..."
+                        </p>
+</div>
+</div>
+<!-- Active Recording Workspace -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-outline-variant flex flex-col gap-6 relative focus-within:border-primary transition-colors duration-300">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error">mic</span>
+                            Your Interpretation
+                        </h2>
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight" id="timer">00:00</div>
+</div>
+<!-- Recording Visualizer -->
+<div class="h-32 bg-surface-container-lowest rounded-lg border border-surface-variant flex items-center justify-center p-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-colors-error-container)_0%,_transparent_70%)] opacity-20 hidden" id="recording-glow"></div>
+<div class="flex items-center gap-1 h-full w-full justify-center" id="student-waveform">
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">Press record to begin speaking...</span>
+</div>
+</div>
+<!-- Main Controls -->
+<div class="flex justify-center items-center gap-8 py-2">
+<button class="w-12 h-12 rounded-full border border-surface-variant text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors" title="Cancel">
+<span class="material-symbols-outlined">close</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-error text-on-error flex items-center justify-center hover:bg-[#a41717] transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 group" id="record-btn">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-surface-variant text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors" title="Playback">
+<span class="material-symbols-outlined">play_circle</span>
+</button>
+</div>
+<div class="flex justify-end pt-4 border-t border-surface-variant mt-2">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                            Submit for AI Scoring
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Panel (1/3) - Analysis & Feedback -->
+<div class="lg:w-1/3 flex flex-col gap-6 h-full overflow-y-auto custom-scrollbar pb-24 lg:pb-4">
+<!-- Score Bento Box -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Overall Score -->
+<div class="col-span-2 bg-white rounded-xl p-5 shadow-sm border border-surface-variant flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Overall Performance</h3>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">85</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-1">/100</span>
+</div>
+</div>
+<!-- Circular Progress -->
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="85, 100" stroke-width="3"></path>
+</svg>
+</div>
+</div>
+<!-- Breakdown Metrics -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-surface-variant flex flex-col justify-center">
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-sm text-secondary">target</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accuracy</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold">88%</span>
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 border border-surface-variant flex flex-col justify-center">
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-sm text-tertiary-container">forum</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fluency</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-semibold">82%</span>
+<span class="material-symbols-outlined text-surface-dim text-sm">trending_flat</span>
+</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<!-- AI Feedback Stream -->
+<div class="flex-1 bg-white rounded-xl shadow-sm border border-surface-variant flex flex-col overflow-hidden min-h-[300px]">
+<div class="p-4 border-b border-surface-variant bg-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+<h3 class="font-label-md text-label-md font-semibold text-on-surface">AI Coach Analysis</h3>
+</div>
+<div class="p-4 overflow-y-auto custom-scrollbar flex flex-col gap-4">
+<!-- Feedback Item 1 -->
+<div class="ai-accent rounded-r-lg p-3 text-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-secondary-fixed-variant">Structural Note</span>
+<span class="text-xs text-on-surface-variant">01:12</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-2">Pay attention to the transition in the second paragraph. You missed the nuanced shift from "economic necessity" to "immediate action".</p>
+<div class="flex gap-2">
+<span class="bg-white/60 px-2 py-0.5 rounded text-[10px] text-on-surface-variant border border-surface-variant">Omission</span>
+</div>
+</div>
+<!-- Feedback Item 2 -->
+<div class="border-l-4 border-tertiary-container bg-surface-container-low rounded-r-lg p-3 text-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-tertiary-container">Terminology</span>
+<span class="text-xs text-on-surface-variant">02:05</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-2">Translated "infrastructure" slightly loosely. Consider using more precise industry standard terms.</p>
+<div class="flex gap-2">
+<span class="bg-white/60 px-2 py-0.5 rounded text-[10px] text-on-surface-variant border border-surface-variant">Lexical Choice</span>
+</div>
+</div>
+<!-- Positive Reinforcement -->
+<div class="border-l-4 border-primary-container bg-surface-container-low rounded-r-lg p-3 text-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-primary-container">Strength</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Excellent pacing in the opening segment. Your tone was confident and matched the source material's urgency perfectly.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Generate mock waveforms
+        const sourceWaveform = document.getElementById('source-waveform');
+        const numBars = 40;
+        
+        for (let i = 0; i < numBars; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'waveform-bar';
+            // Random height between 20% and 100%
+            const height = Math.floor(Math.random() * 80) + 20;
+            // Random animation delay
+            const delay = Math.random() * -1;
+            bar.style.height = `${height}%`;
+            bar.style.animationDelay = `${delay}s`;
+            sourceWaveform.appendChild(bar);
+        }
+
+        // Simple recording interaction simulation
+        const recordBtn = document.getElementById('record-btn');
+        const studentWaveform = document.getElementById('student-waveform');
+        const recordingGlow = document.getElementById('recording-glow');
+        const timerDisplay = document.getElementById('timer');
+        let isRecording = false;
+        let timerInterval;
+        let seconds = 0;
+
+        recordBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            
+            if (isRecording) {
+                recordBtn.classList.replace('bg-error', 'bg-surface-variant');
+                recordBtn.classList.replace('text-on-error', 'text-on-surface');
+                recordBtn.innerHTML = `<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">stop</span>`;
+                recordingGlow.classList.remove('hidden');
+                
+                // Clear initial text and add animated bars
+                studentWaveform.innerHTML = '';
+                for (let i = 0; i < 30; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = 'waveform-bar secondary';
+                    const height = Math.floor(Math.random() * 90) + 10;
+                    const delay = Math.random() * -1;
+                    bar.style.height = `${height}%`;
+                    bar.style.animationDelay = `${delay}s`;
+                    studentWaveform.appendChild(bar);
+                }
+
+                // Start timer
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                    const secs = String(seconds % 60).padStart(2, '0');
+                    timerDisplay.textContent = `${mins}:${secs}`;
+                }, 1000);
+
+            } else {
+                recordBtn.classList.replace('bg-surface-variant', 'bg-error');
+                recordBtn.classList.replace('text-on-surface', 'text-on-error');
+                recordBtn.innerHTML = `<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">mic</span>`;
+                recordingGlow.classList.add('hidden');
+                
+                // Stop animation
+                const bars = studentWaveform.querySelectorAll('.waveform-bar');
+                bars.forEach(bar => {
+                    bar.style.animation = 'none';
+                    bar.style.height = '10%'; // Flatten to indicate stop
+                });
+
+                // Stop timer
+                clearInterval(timerInterval);
+            }
+        });
+    </script>
+</body></html>
